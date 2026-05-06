@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">CSCI208 Project 2</p>
+          <h1>Sorting Algorithm Visualizer</h1>
+        </div>
+        <p class="header-summary">Manual algorithm implementations with step-by-step visual comparison.</p>
+      </header>
+
+      <section class="toolbar" aria-label="Visualizer controls">
+        <label>
+          Algorithm
+          <select id="algorithm-select">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+          </select>
+        </label>
+
+        <label>
+          Array Size
+          <input id="size-input" type="range" min="10" max="80" value="40" />
+        </label>
+
+        <label>
+          Speed
+          <input id="speed-input" type="range" min="1" max="100" value="55" />
+        </label>
+
+        <button id="generate-button" type="button">Generate</button>
+        <button id="sort-button" type="button">Sort</button>
+      </section>
+
+      <section class="visualizer-panel" aria-label="Sorting visualization">
+        <div id="bars" class="bars" aria-live="polite"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Algorithm statistics">
+        <div>
+          <span class="stat-label">Comparisons</span>
+          <strong id="comparison-count">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">Swaps/Writes</span>
+          <strong id="swap-count">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">Status</span>
+          <strong id="status-text">Ready</strong>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+
